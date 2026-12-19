@@ -1,0 +1,37 @@
+<section id="education" class="education-section section-padding">
+  <div class="container">
+    <app-section-header
+      overline="ACADEMIC BACKGROUND"
+      heading="Education &amp; Technical Foundation."
+      description="Formal higher education in computer science, algorithmic systems, and engineering fundamentals."
+    />
+
+    <div class="education-timeline-grid">
+      @for (edu of portfolio.education(); track edu.number) {
+        <div class="timeline-block">
+          <div class="timeline-number-col">
+            <span class="timeline-number">{{ edu.number }}</span>
+          </div>
+
+          <div class="timeline-content-col">
+            <div class="timeline-meta">
+              <span class="period-badge">
+                <app-icon name="book-open" [size]="14" />
+                <span>{{ edu.period }}</span>
+              </span>
+              <span class="score-pill">Merit: {{ edu.score }}</span>
+              <span class="location-label">
+                <app-icon name="map-pin" [size]="14" />
+                <span>{{ edu.location }}</span>
+              </span>
+            </div>
+
+            <h3 class="institution-name heading-24">{{ edu.institution }}</h3>
+            <h4 class="degree-title">{{ edu.degree }}</h4>
+            <p class="paragraph-16 edu-description">{{ edu.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

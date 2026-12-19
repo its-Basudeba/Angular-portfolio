@@ -1,0 +1,178 @@
+<section id="contact" class="contact-section section-padding">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Left Column: Editorial Contact Information -->
+      <div class="contact-info-column">
+        <span class="overline-16">GET IN TOUCH</span>
+        <h2 class="heading-55">Let's talk business &amp; engineering.</h2>
+        <p class="paragraph-18 contact-subtext">
+          Currently open to full-time Software Engineer, Full-Stack Developer, and frontend roles. Let's discuss how I can contribute to your engineering team.
+        </p>
+
+        <!-- Direct Channel Cards -->
+        <div class="direct-channels-list">
+          <!-- Email Card with Copy Feature -->
+          <div class="channel-card">
+            <div class="channel-icon">
+              <app-icon name="mail" [size]="20" color="var(--accent-purple-light)" />
+            </div>
+            <div class="channel-content">
+              <span class="channel-label">Direct Email</span>
+              <a [href]="'mailto:' + portfolio.personalInfo().email" class="channel-value">
+                {{ portfolio.personalInfo().email }}
+              </a>
+            </div>
+            <button
+              type="button"
+              class="copy-btn"
+              (click)="copyEmail()"
+              [attr.title]="copiedEmail() ? 'Copied!' : 'Copy Email Address'"
+            >
+              @if (copiedEmail()) {
+                <span class="copied-badge">Copied!</span>
+              } @else {
+                <app-icon name="check" [size]="16" />
+              }
+            </button>
+          </div>
+
+          <!-- Phone Card -->
+          <div class="channel-card">
+            <div class="channel-icon">
+              <app-icon name="phone" [size]="20" color="#3cc74e" />
+            </div>
+            <div class="channel-content">
+              <span class="channel-label">Direct Phone</span>
+              <a [href]="'tel:' + portfolio.personalInfo().phone" class="channel-value">
+                {{ portfolio.personalInfo().phone }}
+              </a>
+            </div>
+          </div>
+
+          <!-- Location Card -->
+          <div class="channel-card">
+            <div class="channel-icon">
+              <app-icon name="map-pin" [size]="20" color="#00e5ff" />
+            </div>
+            <div class="channel-content">
+              <span class="channel-label">Location</span>
+              <span class="channel-value">{{ portfolio.personalInfo().location }}</span>
+            </div>
+          </div>
+
+          <!-- GitHub Card -->
+          <div class="channel-card">
+            <div class="channel-icon">
+              <app-icon name="github" [size]="20" color="#ffffff" />
+            </div>
+            <div class="channel-content">
+              <span class="channel-label">GitHub Repository</span>
+              <a [href]="portfolio.personalInfo().github" target="_blank" rel="noopener noreferrer" class="channel-value">
+                github.com/its-Basudeba
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="resume-download-box">
+          <a
+            [href]="portfolio.personalInfo().resumeUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            <app-icon name="download" [size]="18" />
+            <span>Download Verified Resume (PDF)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Form -->
+      <div class="contact-form-column">
+        <div class="form-card">
+          @if (!isSubmitted()) {
+            <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="contact-form">
+              <div class="form-group">
+                <label for="name" class="form-label">Your Name *</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  [(ngModel)]="formData.name"
+                  required
+                  placeholder="e.g. John Doe"
+                  class="form-input"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Your Email *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  [(ngModel)]="formData.email"
+                  required
+                  email
+                  placeholder="e.g. john@company.com"
+                  class="form-input"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="subject" class="form-label">Subject</label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  [(ngModel)]="formData.subject"
+                  placeholder="e.g. Full-Stack Engineer Opportunity"
+                  class="form-input"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">Message *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  [(ngModel)]="formData.message"
+                  required
+                  placeholder="Tell me about your team, project, or requirements..."
+                  class="form-input form-textarea"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-primary form-submit-btn"
+                [disabled]="!contactForm.form.valid || isSubmitting()"
+              >
+                @if (isSubmitting()) {
+                  <span>Preparing Email...</span>
+                } @else {
+                  <span>Send Message</span>
+                  <app-icon name="arrow-right" [size]="18" />
+                }
+              </button>
+            </form>
+          } @else {
+            <div class="form-success-state">
+              <div class="success-icon">
+                <app-icon name="check" [size]="32" color="#3cc74e" />
+              </div>
+              <h3 class="heading-24">Message Prepared!</h3>
+              <p class="paragraph-16 success-desc">
+                Your email client was opened with your message ready to send directly to <strong>{{ portfolio.personalInfo().email }}</strong>.
+              </p>
+              <button type="button" class="btn btn-outline" (click)="resetForm()">
+                Send Another Message
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

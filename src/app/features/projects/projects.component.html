@@ -1,0 +1,83 @@
+<section id="projects" class="projects-section section-padding">
+  <div class="container">
+    <div class="projects-header-row">
+      <app-section-header
+        overline="MY PROJECTS"
+        heading="Selected Works &amp; Real Engineering Deployments."
+        description="A showcase of full-stack systems, AI-powered applications, and real-time platforms engineered with modern production tooling."
+      />
+
+      <div class="github-profile-cta">
+        <a
+          [href]="portfolio.personalInfo().github"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline"
+        >
+          <app-icon name="github" [size]="18" />
+          <span>View All on GitHub</span>
+          <app-icon name="arrow-up-right" [size]="16" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Editorial Staggered Projects Grid -->
+    <div class="projects-grid">
+      @for (project of portfolio.projects(); track project.number; let idx = $index) {
+        <article class="project-card" [class.offset-card]="idx % 2 === 1">
+          <!-- Card Top Bar: Number & Category Accent -->
+          <div class="project-card-top">
+            <span class="project-number">{{ project.number }}</span>
+            <div class="project-category-line"></div>
+            @if (project.githubUrl) {
+              <a
+                [href]="project.githubUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link-badge"
+                [attr.aria-label]="'View ' + project.title + ' source on GitHub'"
+              >
+                <span>Source</span>
+                <app-icon name="arrow-up-right" [size]="16" />
+              </a>
+            }
+          </div>
+
+          <!-- Project Title & Description -->
+          <div class="project-body">
+            <h3 class="project-title heading-24">{{ project.title }}</h3>
+            <p class="paragraph-16 project-desc">{{ project.description }}</p>
+
+            <!-- Tech Stack Tags -->
+            <div class="project-tech-tags">
+              @for (tech of project.technologies; track tech) {
+                <span class="tech-tag">{{ tech }}</span>
+              }
+            </div>
+          </div>
+
+          <!-- Card Bottom Action -->
+          <div class="project-footer">
+            @if (project.githubUrl) {
+              <a
+                [href]="project.githubUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-action-link"
+              >
+                <app-icon name="github" [size]="18" />
+                <span>Explore Repository</span>
+                <app-icon name="arrow-right" [size]="16" />
+              </a>
+            } @else {
+              <span class="internal-project-badge">
+                <app-icon name="terminal" [size]="16" />
+                <span>Core Full-Stack Implementation</span>
+              </span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,123 @@
+<section id="hero" class="hero-section">
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <div class="container hero-grid">
+    <!-- Left Column: Typography & Content -->
+    <div class="hero-text-content">
+      <!-- Status Pill -->
+      <div class="status-wrapper animate-hero-fade">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>Available for Opportunities</span>
+        </div>
+        <div class="location-chip">
+          <app-icon name="map-pin" [size]="14" color="var(--accent-purple-light)" />
+          <span>{{ portfolio.personalInfo().location }}</span>
+        </div>
+      </div>
+
+      <!-- Small Intro -->
+      <div class="hero-intro animate-hero-fade">
+        <span class="intro-greeting">Hello, I'm</span>
+      </div>
+
+      <!-- Main Heading (Display 76px) -->
+      <h1 class="hero-name heading-76 animate-hero-fade">
+        BASUDEBA<br />
+        <span class="name-highlight">NANDA</span>
+      </h1>
+
+      <!-- Professional Title -->
+      <div class="hero-role animate-hero-fade">
+        <span class="role-text">{{ portfolio.personalInfo().title }}</span>
+      </div>
+
+      <!-- Professional Introduction Paragraph -->
+      <p class="hero-bio paragraph-18 animate-hero-fade">
+        {{ portfolio.personalInfo().shortBio }}
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="hero-cta-group animate-hero-fade">
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="scrollTo('projects')"
+        >
+          <span>View Projects</span>
+          <app-icon name="arrow-right" [size]="18" />
+        </button>
+
+        <a
+          [href]="portfolio.personalInfo().resumeUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline"
+        >
+          <app-icon name="download" [size]="18" />
+          <span>Download Resume</span>
+        </a>
+      </div>
+
+      <!-- Social Links Bar -->
+      <div class="hero-social-bar animate-hero-fade">
+        <span class="social-label">Connect:</span>
+        <div class="social-icon-row">
+          <a
+            [href]="portfolio.personalInfo().github"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-icon-btn"
+            aria-label="GitHub Profile"
+          >
+            <app-icon name="github" [size]="20" />
+          </a>
+          @for (social of portfolio.socialPlatforms(); track social.platform) {
+            <a
+              [href]="social.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-btn"
+              [attr.aria-label]="social.platform"
+            >
+              <app-icon [name]="social.iconName" [size]="20" />
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Real Photograph with Backdrop -->
+    <div class="hero-image-column">
+      <div class="hero-image-composition">
+        <!-- Geometric Accent Backdrop (Webflow inspired) -->
+        <div class="hero-backdrop-shape"></div>
+        <div class="hero-backdrop-ring"></div>
+
+        <!-- Real Cutout Photograph Container -->
+        <div class="hero-image-wrapper">
+          <img
+            [src]="portfolio.personalInfo().heroImage"
+            [alt]="portfolio.personalInfo().name + ' - ' + portfolio.personalInfo().title"
+            class="hero-portrait"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+
+        <!-- Floating Metric / Badge -->
+        <div class="floating-badge">
+          <div class="badge-icon">
+            <app-icon name="sparkles" [size]="20" color="#3cc74e" />
+          </div>
+          <div class="badge-content">
+            <span class="badge-title">Full-Stack &amp; AI</span>
+            <span class="badge-sub">Ready to Build</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

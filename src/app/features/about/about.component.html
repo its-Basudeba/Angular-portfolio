@@ -1,0 +1,86 @@
+<section id="about" class="about-section section-padding">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Left Editorial Column -->
+      <div class="about-text-column">
+        <span class="overline-16">ABOUT ME</span>
+        <h2 class="heading-55">Engineering Scalable Systems with Purpose.</h2>
+
+        <div class="bio-paragraphs">
+          @for (paragraph of portfolio.personalInfo().fullBio; track $index) {
+            <p class="paragraph-18 bio-text">{{ paragraph }}</p>
+          }
+        </div>
+
+        <!-- Engineering Principles Grid -->
+        <div class="principles-grid">
+          <div class="principle-card">
+            <div class="principle-icon">
+              <app-icon name="code" [size]="20" color="var(--accent-purple-light)" />
+            </div>
+            <div class="principle-content">
+              <h4 class="principle-title">Clean Architecture</h4>
+              <p class="paragraph-16">Modular, decoupled code adhering to SOLID principles and strict type safety.</p>
+            </div>
+          </div>
+
+          <div class="principle-card">
+            <div class="principle-icon">
+              <app-icon name="server" [size]="20" color="#3cc74e" />
+            </div>
+            <div class="principle-content">
+              <h4 class="principle-title">Robust Backends</h4>
+              <p class="paragraph-16">High-throughput RESTful endpoints and WebSocket streams backed by structured schemas.</p>
+            </div>
+          </div>
+
+          <div class="principle-card">
+            <div class="principle-icon">
+              <app-icon name="sparkles" [size]="20" color="#00e5ff" />
+            </div>
+            <div class="principle-content">
+              <h4 class="principle-title">AI Augmentation</h4>
+              <p class="paragraph-16">Integrating modern LLMs and agent frameworks like Gemini API and Fetch.ai into production web apps.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-cta">
+          <a
+            [href]="portfolio.personalInfo().resumeUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            <app-icon name="download" [size]="18" />
+            <span>Download Official Resume</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Real HD Photograph & Verified Stats -->
+      <div class="about-image-column">
+        <div class="photo-frame">
+          <img
+            [src]="portfolio.personalInfo().aboutImage"
+            alt="Basudeba Nanda - Professional Software Engineer"
+            class="about-photo"
+            loading="lazy"
+          />
+          <div class="photo-overlay-gradient"></div>
+        </div>
+
+        <!-- Verified Quick Stats Grid -->
+        <div class="stats-grid">
+          @for (stat of stats; track stat.label) {
+            <div class="stat-card">
+              <span class="stat-value">{{ stat.value }}</span>
+              <span class="stat-label">{{ stat.label }}</span>
+              <span class="stat-sub">{{ stat.sub }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

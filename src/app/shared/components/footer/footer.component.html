@@ -1,0 +1,65 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <!-- Brand / Title Column -->
+    <div class="footer-brand-column">
+      <div class="footer-logo">
+        <span class="brand-name">{{ portfolio.personalInfo().name }}</span>
+        <span class="brand-dot">.</span>
+      </div>
+      <p class="footer-role">{{ portfolio.personalInfo().title }}</p>
+      <p class="footer-location">{{ portfolio.personalInfo().location }}</p>
+
+      <div class="footer-social-row">
+        <a
+          [href]="portfolio.personalInfo().github"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          aria-label="GitHub Profile"
+        >
+          <app-icon name="github" [size]="18" />
+        </a>
+        @for (social of portfolio.socialPlatforms(); track social.platform) {
+          <a
+            [href]="social.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            [attr.aria-label]="social.platform"
+          >
+            <app-icon [name]="social.iconName" [size]="18" />
+          </a>
+        }
+      </div>
+    </div>
+
+    <!-- Quick Navigation Column -->
+    <div class="footer-nav-column">
+      <span class="footer-col-title">Navigation</span>
+      <nav class="footer-nav-links">
+        @for (item of portfolio.navItems(); track item.targetId) {
+          <button
+            type="button"
+            class="footer-nav-link"
+            (click)="scrollToSection(item.targetId)"
+          >
+            {{ item.label }}
+          </button>
+        }
+      </nav>
+    </div>
+
+    <!-- Legal & Back to Top Column -->
+    <div class="footer-action-column">
+      <button type="button" class="back-to-top-btn" (click)="scrollToTop()">
+        <span>Back to Top</span>
+        <app-icon name="arrow-up-right" [size]="16" />
+      </button>
+
+      <div class="footer-copyright">
+        <p>© 2026 {{ portfolio.personalInfo().name }}. All rights reserved.</p>
+        <p class="tech-credit">Engineered with Angular 22 &amp; GSAP</p>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,56 @@
+<section id="social" class="social-section section-padding">
+  <div class="container">
+    <app-section-header
+      overline="ONLINE PRESENCE"
+      heading="Connect Across Platforms."
+      description="Follow my ongoing developer chronicles, technical articles, project releases, and everyday life beyond the IDE."
+    />
+
+    <div class="social-layout-grid">
+      <!-- 4 Distinct Social Cards -->
+      <div class="social-cards-grid">
+        @for (social of portfolio.socialPlatforms(); track social.platform) {
+          <a
+            [href]="social.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-card"
+            [style.--platform-accent]="social.accentColor"
+          >
+            <div class="social-card-header">
+              <div class="social-platform-icon">
+                <app-icon [name]="social.iconName" [size]="24" />
+              </div>
+              <div class="social-arrow">
+                <app-icon name="arrow-up-right" [size]="18" />
+              </div>
+            </div>
+
+            <div class="social-card-body">
+              <span class="platform-name">{{ social.platform }}</span>
+              <span class="platform-handle">{{ social.handle }}</span>
+              <p class="paragraph-16 platform-desc">{{ social.description }}</p>
+            </div>
+
+            <div class="social-card-footer">
+              <span class="action-label">Open Profile</span>
+            </div>
+          </a>
+        }
+      </div>
+
+      <!-- Visual Collage Artwork Component -->
+      <div class="social-artwork-container">
+        <div class="artwork-frame">
+          <img
+            [src]="portfolio.personalInfo().collageImage"
+            alt="Basudeba Nanda - Social Platforms & Developer Ecosystem"
+            class="collage-artwork-image"
+            loading="lazy"
+          />
+          <div class="artwork-backdrop-glow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

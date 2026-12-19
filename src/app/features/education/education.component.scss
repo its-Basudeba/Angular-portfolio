@@ -1,0 +1,114 @@
+.education-section {
+  position: relative;
+  background-color: var(--bg-canvas);
+}
+
+.education-timeline-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-width: var(--max-width-narrow);
+}
+
+.timeline-block {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 2.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  padding: 2.5rem;
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth);
+
+  &:hover {
+    border-color: rgba(82, 33, 230, 0.45);
+    transform: translateX(6px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+
+    .timeline-number {
+      color: var(--accent-purple-light);
+    }
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.75rem;
+  }
+}
+
+.timeline-number-col {
+  display: flex;
+  align-items: flex-start;
+
+  .timeline-number {
+    font-family: var(--font-primary);
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    transition: color var(--transition-fast);
+  }
+}
+
+.timeline-content-col {
+  display: flex;
+  flex-direction: column;
+
+  .timeline-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+
+    .period-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--accent-purple-light);
+      background: rgba(82, 33, 230, 0.12);
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    .score-pill {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--accent-lime);
+      background: rgba(60, 199, 78, 0.1);
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    .location-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+  }
+
+  .institution-name {
+    margin-bottom: 0.35rem;
+    color: var(--text-primary);
+  }
+
+  .degree-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+
+  .edu-description {
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+}

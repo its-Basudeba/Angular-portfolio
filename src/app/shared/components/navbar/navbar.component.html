@@ -1,0 +1,101 @@
+<!-- Top Scroll Progress Bar -->
+<div class="scroll-progress-bar" [style.width.%]="scrollProgress()"></div>
+
+<header class="site-header" [class.scrolled]="isScrolled()">
+  <div class="header-container">
+    <!-- Brand / Monogram Logo -->
+    <a (click)="navigate('hero')" class="brand" role="button" tabindex="0">
+      <span class="brand-name">{{ portfolio.personalInfo().name }}</span>
+      <span class="brand-dot">.</span>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      @for (item of portfolio.navItems(); track item.targetId) {
+        <button
+          type="button"
+          class="nav-link"
+          [class.active]="portfolio.activeSection() === item.targetId"
+          (click)="navigate(item.targetId)"
+        >
+          {{ item.label }}
+        </button>
+      }
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <a
+        [href]="portfolio.personalInfo().resumeUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="resume-cta-btn"
+      >
+        <app-icon name="download" [size]="16" />
+        <span>Resume</span>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        type="button"
+        class="mobile-toggle-btn"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="isMobileMenuOpen()"
+        aria-label="Toggle navigation menu"
+      >
+        @if (isMobileMenuOpen()) {
+          <app-icon name="x" [size]="24" />
+        } @else {
+          <app-icon name="menu" [size]="24" />
+        }
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Navigation Overlay / Drawer -->
+<div
+  class="mobile-menu-overlay"
+  [class.open]="isMobileMenuOpen()"
+  (click)="closeMobileMenu()"
+>
+  <div class="mobile-menu-content" (click)="$event.stopPropagation()">
+    <div class="mobile-menu-header">
+      <span class="brand-name">{{ portfolio.personalInfo().name }}</span>
+      <button
+        type="button"
+        class="close-btn"
+        (click)="closeMobileMenu()"
+        aria-label="Close menu"
+      >
+        <app-icon name="x" [size]="24" />
+      </button>
+    </div>
+
+    <nav class="mobile-nav-links">
+      @for (item of portfolio.navItems(); track item.targetId) {
+        <button
+          type="button"
+          class="mobile-nav-link"
+          [class.active]="portfolio.activeSection() === item.targetId"
+          (click)="navigate(item.targetId)"
+        >
+          {{ item.label }}
+        </button>
+      }
+    </nav>
+
+    <div class="mobile-menu-footer">
+      <a
+        [href]="portfolio.personalInfo().resumeUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary w-full"
+        (click)="closeMobileMenu()"
+      >
+        <app-icon name="download" [size]="18" />
+        <span>Download CV</span>
+      </a>
+    </div>
+  </div>
+</div>

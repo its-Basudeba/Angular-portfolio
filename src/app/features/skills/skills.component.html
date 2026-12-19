@@ -1,0 +1,30 @@
+<section id="skills" class="skills-section section-padding">
+  <div class="container">
+    <app-section-header
+      overline="TECHNICAL SKILLS"
+      heading="Engineering Stack &amp; Core Disciplines."
+      description="A structured overview of the verified languages, architectural frameworks, databases, and developer tooling I use to craft scalable web systems."
+    />
+
+    <div class="skills-grid">
+      @for (category of portfolio.skillCategories(); track category.title) {
+        <div class="skill-category-card">
+          <div class="card-header">
+            <div class="category-icon-box">
+              <app-icon [name]="getCategoryIcon(category.title)" [size]="22" color="var(--accent-purple-light)" />
+            </div>
+            <h3 class="category-title heading-24">{{ category.title }}</h3>
+          </div>
+
+          <p class="paragraph-16 category-desc">{{ category.description }}</p>
+
+          <div class="skills-pill-group">
+            @for (skill of category.skills; track skill) {
+              <span class="tech-tag">{{ skill }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
